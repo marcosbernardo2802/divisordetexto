@@ -1,147 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <!-- ================= INÍCIO DO CÓDIGO CAMALEÃO ================= -->
-<!-- ================= INÍCIO DO CÓDIGO CAMALEÃO v9.1 ================= -->
-<script>
-    // CÓDIGO CAMALEÃO v9.1 (Adaptação Perfeita de Tema Estelar e Largura)
-    window.addEventListener('message', function(event) {
-        if (event.data) {
-            
-            // 1. Camuflagem de Cores (Ajusta o tema Claro/Escuro)
-            if (event.data.action === 'setTheme') {
-                const theme = event.data.theme;
-                if (theme === 'light') {
-                    document.body.classList.add('light-theme');
-                    document.body.classList.remove('dark-theme');
-                    document.documentElement.classList.remove('dark'); // Aciona o Tailwind Light
-                } else {
-                    document.body.classList.remove('light-theme');
-                    document.body.classList.add('dark-theme');
-                    document.documentElement.classList.add('dark'); // Aciona o Tailwind Dark Oficial
-                }
-            }
-
-            // 2. Modo Módulo Embutido (Ocultar TUDO o que for externo e ajustar layout)
-            if (event.data.isPortal === true) {
-                
-                // ATAQUE 1: Seletores de Estrutura
-                const seletores = [
-                    'header', 'footer', '.banner', '[class*="banner"]', 
-                    '.footer-links', '.theme-switcher', '#theme-toggle', '.back-to-top', 'nav',
-                    'a[href="/"]', 'a[href="index.html"]', 
-                    'a[href*="cronicasestelares"]'
-                ].join(', ');
-
-                document.querySelectorAll(seletores).forEach(function(el) { 
-                    el.style.display = 'none'; 
-                });
-
-                // ATAQUE 2: Caçador de Elementos Iniciais (Destrói o primeiro título da página)
-                const primeiroTitulo = document.querySelector('h1, h2, .title, .page-title, [class*="titulo"], .header-title');
-                if (primeiroTitulo) {
-                    primeiroTitulo.style.display = 'none';
-                }
-
-                // ATAQUE 3: Caçador de Texto Implacável
-                const todosElementos = document.querySelectorAll('a, button, h1, h2, h3, h4, span, div, p, strong, b');
-                todosElementos.forEach(function(el) {
-                    if (el.children.length > 1) return;
-                    
-                    const texto = el.textContent.toLowerCase().trim();
-                    const link = el.href ? el.href.toLowerCase() : '';
-                    
-                    if (texto === 'home' || texto === 'início' || texto === 'inicio' || texto === 'voltar ao portal' || link.includes('cronicasestelares.vercel.app')) {
-                        el.style.display = 'none';
-                    }
-
-                    const nomesProibidos = [
-                        'divisor de texto', 
-                        'conversor de roteiro para .srt', 
-                        'conversor para .srt',
-                        'conversor srt',
-                        'remover silêncio do áudio', 
-                        'remover silêncio',
-                        'variador de gmail',
-                        'apoio ao projeto',
-                        'seja um protagonista'
-                    ];
-
-                    if (nomesProibidos.includes(texto)) {
-                        el.style.display = 'none';
-                    }
-                });
-
-                // ATAQUE 4: Camuflagem Estelar (Injeção de CSS para Cores, Transparência e Largura)
-                const camaleaoStyle = document.createElement('style');
-                camaleaoStyle.innerHTML = `
-                    html, body, main {
-                        background: transparent !important;
-                        background-color: transparent !important;
-                    }
-
-                    :root {
-                        --color-bg: transparent !important;
-                        --color-card-bg: #050814 !important;
-                        --color-text: #e3e3e3 !important;
-                        --color-card-border: #333537 !important;
-                        --color-primary: #00f2fe !important;
-                    }
-
-                    body.light-theme {
-                        --color-card-bg: #f0f4f9 !important;
-                        --color-text: #1f1f1f !important;
-                        --color-card-border: #d1d9e0 !important;
-                    }
-
-                    .bg-white, .bg-gray-900, .bg-gray-800, .bg-[#0a0f18], .bg-[#101a2d] { 
-                        background-color: var(--color-card-bg) !important; 
-                        border-color: var(--color-card-border) !important;
-                    }
-                    .text-gray-900, .text-gray-800, .text-white, .text-gray-200 { 
-                        color: var(--color-text) !important; 
-                    }
-
-                    /* Força a largura de 100% em qualquer cenário no Portal */
-                    main, .container, [class*="max-w-"] {
-                        width: 100% !important;
-                        max-width: 100% !important;
-                        margin-left: auto !important;
-                        margin-right: auto !important;
-                        padding-left: 0 !important;
-                        padding-right: 0 !important;
-                    }
-                `;
-                document.head.appendChild(camaleaoStyle);
-
-                const areaPrincipal = document.querySelector('main');
-                if (areaPrincipal) {
-                    areaPrincipal.style.paddingTop = '0.5rem';
-                    areaPrincipal.style.marginTop = '0';
-                }
-
-                document.documentElement.style.overflowY = 'hidden';
-                document.body.style.overflowY = 'hidden';
-
-                let ultimaAltura = 0;
-                function informarAltura() {
-                    const alturaAtual = document.body.scrollHeight;
-                    if (alturaAtual !== ultimaAltura && alturaAtual > 0) {
-                        ultimaAltura = alturaAtual;
-                        window.parent.postMessage({ action: 'resizeIframe', height: alturaAtual }, '*');
-                    }
-                }
-
-                informarAltura();
-                const observer = new MutationObserver(informarAltura);
-                observer.observe(document.body, { childList: true, subtree: true, attributes: true });
-            }
-        }
-    });
-</script>
-<!-- ================= FIM DO CÓDIGO CAMALEÃO v9.1 ================= -->
-<!-- ================= FIM DO CÓDIGO CAMALEÃO ================= -->
-    
     <meta charset="UTF-8">
     <title>Divisor de Texto - Crônicas Estelares</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -152,33 +11,39 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
         :root {
-            --color-bg: #0a0f18;
-            --color-text: #e0e0e0;
+            --color-bg: #131314;
+            --color-surface: #1e1e20;
+            --color-surface-hover: #282a2c;
+            --color-text: #e3e3e3;
+            --color-text-muted: #c4c7c5;
             --color-primary: #00f2fe;
-            --color-secondary: #e63946;
-            --color-card-bg: rgba(16, 26, 45, 0.6);
-            --color-card-border: #223354;
-            --color-shadow: rgba(0, 242, 254, 0.2);
-            --color-copy-initial: #28a745;
-            --color-copy-copied: #007bff;
-            --font-main: 'Exo 2', sans-serif;
+            --color-secondary: #ef4444;
+            --color-card-bg: #1e1e20;
+            --color-card-border: #333537;
+            --color-shadow: rgba(0, 242, 254, 0.15);
+            --color-copy-initial: #16a34a;
+            --color-copy-copied: #2563eb;
+            --font-main: 'Inter', sans-serif;
         }
 
         body.light-theme {
-            --color-bg: #f4f7f9;
-            --color-text: #333333;
-            --color-primary: #005fbd;
-            --color-secondary: #d90429;
-            --color-card-bg: rgba(255, 255, 255, 0.6);
+            --color-bg: #ffffff;
+            --color-surface: #f0f4f9;
+            --color-surface-hover: #e1e5ea;
+            --color-text: #1f1f1f;
+            --color-text-muted: #444746;
+            --color-primary: #2563eb;
+            --color-secondary: #dc2626;
+            --color-card-bg: #f0f4f9;
             --color-card-border: #d1d9e0;
-            --color-shadow: rgba(0, 0, 0, 0.1);
-            --color-copy-initial: #218838;
-            --color-copy-copied: #0056b3;
+            --color-shadow: rgba(37, 99, 235, 0.12);
+            --color-copy-initial: #16a34a;
+            --color-copy-copied: #1d4ed8;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -186,11 +51,11 @@
 
         /* ESTILIZAÇÃO DAS BARRAS DE ROLAGEM */
         ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
         }
         ::-webkit-scrollbar-track {
-            background: var(--color-bg);
+            background: transparent;
         }
         ::-webkit-scrollbar-thumb {
             background: var(--color-card-border);
@@ -203,7 +68,7 @@
         /* Para Firefox */
         * {
             scrollbar-width: thin;
-            scrollbar-color: var(--color-card-border) var(--color-bg);
+            scrollbar-color: var(--color-card-border) transparent;
         }
 
         body {
@@ -214,13 +79,14 @@
             transition: background-color 0.3s ease, color 0.3s ease;
             min-height: 100vh;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
         
         .container { 
-            width: 95% !important; 
-            max-width: 95% !important; 
-            margin: 0 auto !important; 
-            padding: 2rem 0 !important; 
+            width: 100%; 
+            max-width: 100%; 
+            margin: 0 auto; 
+            padding: 1.5rem 1.25rem; 
         }
         
         .floating-button {
@@ -237,7 +103,7 @@
             align-items: center;
             transition: all 0.3s ease;
         }
-        .floating-button:hover { transform: scale(1.1); box-shadow: 0 0 10px var(--color-shadow); }
+        .floating-button:hover { transform: scale(1.08); background-color: var(--color-surface-hover); box-shadow: 0 0 12px var(--color-shadow); }
         .floating-button svg { width: 20px; height: 20px; fill: var(--color-primary); }
         
         .theme-switcher { top: 20px; right: 20px; }
@@ -247,114 +113,112 @@
 
         .light-theme #theme-icon-dark, body:not(.light-theme) #theme-icon-light { display: none; }
 
-        .tool-banner { margin-bottom: 3rem; }
-        .tool-banner a { display: block; line-height: 0; }
-        .tool-banner-image {
-            width: 100%; height: auto; max-height: 125px; object-fit: cover;
-            border-radius: 12px; border: 1px solid var(--color-card-border);
-            transition: transform 0.3s ease, opacity 0.3s ease;
-        }
-        .tool-banner-image:hover { transform: scale(1.01); opacity: 0.9; }
-
         .app-card {
             background-color: var(--color-card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--color-card-border);
-            border-radius: 12px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 15px var(--color-shadow);
             transition: all 0.3s ease;
             width: 100%;
         }
-        .light-theme .app-card { box-shadow: 0 8px 25px var(--color-shadow); }
+        .light-theme .app-card {
+            border-color: var(--color-card-border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
 
-        .app-card h2 { font-size: 1.8rem; color: var(--color-primary); margin-bottom: 1.5rem; text-align: center; text-shadow: 0 0 8px var(--color-shadow); }
-        .form-group { margin-bottom: 1.5rem; }
+        .app-card h2 { font-size: 1.5rem; font-weight: 700; color: var(--color-primary); margin-bottom: 1.25rem; text-align: center; }
+        .form-group { margin-bottom: 0.75rem; }
         .label-wrapper { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 10px; }
-        .label-wrapper > label { font-size: 1em; font-weight: 400; color: var(--color-text); opacity: 0.8; }
+        .label-wrapper > label { font-size: 0.875rem; font-weight: 500; color: var(--color-text-muted); }
         
         .copy-main-btn {
             background-color: var(--color-copy-initial); color: #fff; border: none;
-            padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8em;
+            padding: 5px 12px; border-radius: 0.5rem; cursor: pointer; font-size: 0.75rem;
             font-weight: 600; font-family: var(--font-main); transition: all 0.2s ease;
         }
-        .copy-main-btn:hover { opacity: 0.8; }
+        .copy-main-btn:hover { opacity: 0.9; }
         .copy-main-btn.copied { background-color: var(--color-copy-copied) !important; }
         
         textarea {
-            width: 100%; padding: 15px; border-radius: 8px; font-size: 1em;
-            min-height: 250px; resize: vertical; background-color: var(--color-bg); color: var(--color-text);
-            border: 1px solid var(--color-card-border); transition: all 0.3s ease;
+            width: 100%; padding: 0.9rem 1rem; border-radius: 0.75rem; font-size: 0.95rem;
+            font-family: var(--font-main); line-height: 1.6;
+            min-height: 240px; resize: vertical; background-color: var(--color-bg); color: var(--color-text);
+            border: 1px solid var(--color-card-border); transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         textarea:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-shadow); }
 
         .editor-footer { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
         .controls-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
         .counters-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .char-counter, .word-counter, .narration-time { font-size: 0.75em; background-color: var(--color-bg); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--color-card-border); }
-        .narration-time { color: var(--color-primary); }
+        .char-counter, .word-counter, .narration-time { font-size: 0.75rem; color: var(--color-text-muted); background-color: var(--color-bg); padding: 4px 10px; border-radius: 0.5rem; border: 1px solid var(--color-card-border); }
+        .narration-time { color: var(--color-primary); font-weight: 500; }
         
-        .settings-group { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-        .mode-selector { display: flex; background-color: var(--color-bg); border-radius: 6px; padding: 2px; border: 1px solid var(--color-card-border); }
+        .settings-group { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+        .mode-selector { display: flex; background-color: var(--color-bg); border-radius: 0.5rem; padding: 3px; border: 1px solid var(--color-card-border); }
         .mode-selector input { display: none; }
-        .mode-selector label { padding: 1px 6px; border-radius: 4px; cursor: pointer; font-weight: 400; font-size: 0.7em; color: var(--color-text); opacity: 0.7; transition: all 0.3s ease; }
+        .mode-selector label { padding: 3px 10px; border-radius: 0.375rem; cursor: pointer; font-weight: 500; font-size: 0.75rem; color: var(--color-text-muted); transition: all 0.2s ease; }
         
-        /* AJUSTE DO SELETOR: Fonte branca para opção selecionada no tema escuro */
+        /* Contraste legível para opção selecionada no tema escuro e claro */
         .mode-selector input:checked + label { 
             background-color: var(--color-primary); 
-            color: #ffffff; 
-            opacity: 1; 
+            color: #131314; 
+            font-weight: 700;
         }
         
-        .light-theme .mode-selector input:checked + label { color: #fff; }
+        .light-theme .mode-selector input:checked + label { color: #ffffff; }
 
-        .limit-group { display: flex; align-items: center; gap: 10px; }
-        .limit-group label { font-weight: 400; font-size: 0.85em; opacity: 0.8; } 
-        input[type="number"] { width: 70px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--color-card-border); background-color: var(--color-bg); color: var(--color-text); font-family: var(--font-main); font-size: 0.9em; text-align: center; }
+        .limit-group { display: flex; align-items: center; gap: 8px; }
+        .limit-group label { font-weight: 500; font-size: 0.85rem; color: var(--color-text-muted); } 
+        input[type="number"] { width: 78px; padding: 4px 8px; border-radius: 0.5rem; border: 1px solid var(--color-card-border); background-color: var(--color-bg); color: var(--color-text); font-family: var(--font-main); font-size: 0.875rem; text-align: center; }
+        input[type="number"]:focus { outline: none; border-color: var(--color-primary); }
 
-        .main-actions { display: flex; justify-content: flex-end; gap: 0.8rem; }
-        .main-actions button { padding: 6px 12px; font-size: 0.85em; font-weight: 600; border-radius: 6px; border: none; cursor: pointer; transition: all 0.3s ease; color: #fff; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .main-actions button:hover { transform: translateY(-2px); opacity: 0.9; }
+        .main-actions { display: flex; justify-content: flex-end; gap: 0.75rem; }
+        .main-actions button { padding: 8px 16px; font-size: 0.85rem; font-weight: 600; font-family: var(--font-main); border-radius: 0.625rem; border: none; cursor: pointer; transition: all 0.2s ease; color: #fff; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .main-actions button:hover { transform: translateY(-1px); opacity: 0.92; }
         .main-actions .split-btn { background-color: var(--color-copy-initial); }
         .main-actions .split-btn.splitted { background-color: var(--color-copy-copied); }
         .main-actions .clear-btn { background: var(--color-secondary); }
 
-        #message { text-align: center; font-weight: 600; height: 24px; margin-top: 1rem; }
-        #message.success { color: var(--color-copy-copied); }
+        #message { text-align: center; font-size: 0.875rem; font-weight: 600; min-height: 22px; margin-top: 0.75rem; }
+        #message.success { color: var(--color-primary); }
         #message.error { color: var(--color-secondary); }
 
-        .part-card { margin-bottom: 1.5rem; opacity: 0; transform: translateY(20px); animation: fadeIn 0.5s ease-out forwards; width: 100%; }
+        .part-card { margin-bottom: 1.25rem; opacity: 0; transform: translateY(14px); animation: fadeIn 0.35s ease-out forwards; width: 100%; }
         @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
-        .part-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem; }
-        .part-header h3 { color: var(--color-primary); font-size: 0.9em; font-weight: 600; }
-        .part-card .char-counter, .part-card .word-counter, .part-card .narration-time { font-size: 0.68em; padding: 2px 6px; }
-        .part-textarea { min-height: 150px; font-size: 1em; }
-        .part-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1rem; }
-        .part-actions button { background-color: var(--color-copy-initial); color: #fff; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: all 0.2s ease; font-size: 0.75em; font-weight: 600; }
-        .part-actions button:hover { opacity: 0.8; }
+        .part-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 0.75rem; }
+        .part-header h3 { color: var(--color-primary); font-size: 0.95rem; font-weight: 600; }
+        .part-card .char-counter, .part-card .word-counter, .part-card .narration-time { font-size: 0.72rem; padding: 2px 8px; }
+        .part-textarea { min-height: 150px; font-size: 0.95rem; }
+        .part-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 0.75rem; }
+        .part-actions button { background-color: var(--color-copy-initial); color: #fff; border: none; padding: 6px 14px; border-radius: 0.5rem; cursor: pointer; transition: all 0.2s ease; font-size: 0.78rem; font-weight: 600; font-family: var(--font-main); }
+        .part-actions button:hover { opacity: 0.9; }
         .part-actions button.copied { background-color: var(--color-copy-copied) !important; }
 
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.25s ease; }
         .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-content { background: var(--color-card-bg); border: 1px solid var(--color-card-border); padding: 2rem; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; transform: scale(0.8); transition: all 0.3s ease; box-shadow: 0 0 20px var(--color-shadow); }
+        .modal-content { background: var(--color-card-bg); border: 1px solid var(--color-card-border); padding: 1.75rem; border-radius: 1rem; width: 90%; max-width: 400px; text-align: center; transform: scale(0.92); transition: all 0.25s ease; box-shadow: 0 0 25px var(--color-shadow); }
         .modal-overlay.active .modal-content { transform: scale(1); }
-        .modal-content h3 { color: var(--color-primary); margin-bottom: 1rem; font-size: 1.2rem; }
-        .modal-content p { margin-bottom: 2rem; color: var(--color-text); opacity: 0.9; }
-        .modal-buttons { display: flex; gap: 1rem; justify-content: center; }
-        .modal-btn { padding: 10px 20px; border-radius: 6px; border: none; cursor: pointer; font-weight: 700; font-family: var(--font-main); transition: all 0.2s ease; }
+        .modal-content h3 { color: var(--color-primary); margin-bottom: 0.75rem; font-size: 1.15rem; }
+        .modal-content p { margin-bottom: 1.5rem; color: var(--color-text-muted); font-size: 0.9rem; }
+        .modal-buttons { display: flex; gap: 0.75rem; justify-content: center; }
+        .modal-btn { padding: 8px 18px; border-radius: 0.5rem; border: none; cursor: pointer; font-weight: 600; font-family: var(--font-main); font-size: 0.85rem; transition: all 0.2s ease; }
         .modal-btn-confirm { background: var(--color-secondary); color: white; }
         .modal-btn-cancel { background: var(--color-card-border); color: var(--color-text); }
 
-        footer { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-card-border); color: #888; transition: border-color 0.3s ease; }
-        .footer-wrapper { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
-        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-bottom: 0.5rem; }
-        .footer-link, .donation-link, .email-link { color: var(--color-text); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: color 0.3s; }
-        .footer-link:hover, .donation-link:hover, .email-link:hover { color: var(--color-primary); }
-        .youtube-icon { width: 28px; height: 20px; flex-shrink: 0; }
-        .donation-link svg, .email-link svg { width: 20px; height: 20px; fill: var(--color-primary); }
-        .copyright-text { font-size: 0.9em; color: #888; }
+        /* Integração nativa quando embutido no Portal */
+        html.in-portal, body.in-portal {
+            background: transparent !important;
+            overflow-y: hidden;
+        }
+        body.in-portal .floating-button { display: none; }
+        body.in-portal .app-card h2 { display: none; }
+        body.in-portal .container {
+            width: 100%;
+            max-width: 100%;
+            padding: 1rem 1.25rem;
+        }
     </style>
 </head>
 <body id="top">
@@ -362,36 +226,30 @@
     <div id="confirmModal" class="modal-overlay">
         <div class="modal-content">
             <h3><i class="fas fa-exclamation-triangle"></i> Atenção, Comandante</h3>
-            <p>Deseja realmente apagar todo o Roteiro e os resultados divididos? Esta acção é irreversível.</p>
+            <p>Deseja realmente apagar todo o Roteiro e os resultados divididos? Esta ação é irreversível.</p>
             <div class="modal-buttons">
-                <button id="cancelClear" class="modal-btn modal-btn-cancel">Cancelar</button>
-                <button id="confirmClear" class="modal-btn modal-btn-confirm">Sim, apagar tudo</button>
+                <button type="button" id="cancelClear" class="modal-btn modal-btn-cancel">Cancelar</button>
+                <button type="button" id="confirmClear" class="modal-btn modal-btn-confirm">Sim, apagar tudo</button>
             </div>
         </div>
     </div>
 
-    <a href="https://cronicasestelares.vercel.app/" class="floating-button back-to-portal" title="Voltar ao portal Crônicas Estelares">
+    <a href="https://cronicasestelares.vercel.app/" class="floating-button back-to-portal" title="Voltar ao portal Crônicas Estelares" aria-label="Voltar ao portal Crônicas Estelares">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
     </a>
-    <div id="theme-toggle" class="floating-button theme-switcher" title="Alternar tema">
+    <button type="button" id="theme-toggle" class="floating-button theme-switcher" title="Alternar tema" aria-label="Alternar tema">
         <svg id="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.64,13.14C20.97,13.14 20.3,13.42 19.82,13.9C19.34,14.38 19.06,15.05 19.06,15.72C19.06,16.39 19.34,17.06 19.82,17.54C20.3,18.02 20.97,18.3 21.64,18.3C22.31,18.3 22.98,18.02 23.46,17.54C23.94,17.06 24.22,16.39 24.22,15.72C24.22,15.05 23.94,14.38 23.46,13.9C22.98,13.42 22.31,13.14 21.64,13.14Z M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22C15.93,22 19.33,19.79 20.94,16.63C17.9,17.56 14.62,16.4 12.5,13.82C10.38,11.24 10.45,7.87 12.68,5.3C11.39,4.28 9.81,3.75 8.12,4.05C5.91,4.5 4.05,6.17 3.34,8.36C2.63,10.55 3.19,12.94 4.83,14.57C6.47,16.21 8.85,16.78 11.05,16.07C11.33,16 11.62,15.95 11.9,15.9C11.53,15.33 11.25,14.68 11.09,14C10.23,10.82 11.7,7.5 14.5,5.8C15.45,5.23 16.5,4.96 17.55,5C17.84,2.92 15.15,2 12,2Z"/></svg>
         <svg id="theme-icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5V2.5H11V4.5H12M18.6,6.5L19.8,5.3L18.4,3.9L17.2,5.1L18.6,6.5M20.5,11H22.5V12H20.5V11M17.2,18.9L18.4,20.1L19.8,18.7L18.6,17.5L17.2,18.9M12,20.5V22.5H13V20.5H12M5.4,17.5L4.2,18.7L2.8,17.3L4,16.1L5.4,17.5M3.5,12H1.5V11H3.5V12M6.8,5.1L5.6,3.9L4.2,5.3L5.4,6.5L6.8,5.1Z"/></svg>
-    </div>
+    </button>
     
     <main class="container">
-        <div class="tool-banner">
-            <a href="https://www.youtube.com/@CronicasEstelaress" target="_blank" rel="noopener noreferrer" title="Visite o canal Crônicas Estelares no YouTube">
-                <img class="tool-banner-image" src="https://i.imgur.com/GMiX6Rv.png" alt="Banner ilustrativo da ferramenta Divisor de Texto">
-            </a>
-        </div>
-        
         <div class="app-card">
             <h2>Divisor de Texto Crônicas Estelares</h2>
             
             <div class="form-group">
                 <div class="label-wrapper">
-                    <label>O seu Roteiro completo:</label>
-                    <button id="copyMainButton" class="copy-main-btn" title="Copiar todo o guião"><i class="fas fa-copy"></i> Copiar Guião</button>
+                    <label for="inputText">Seu Roteiro completo:</label>
+                    <button type="button" id="copyMainButton" class="copy-main-btn" title="Copiar todo o roteiro"><i class="fas fa-copy"></i> Copiar Roteiro</button>
                 </div>
                 <textarea id="inputText" placeholder="Cole aqui o seu texto para dividir..."></textarea>
                 
@@ -418,41 +276,21 @@
                     </div>
 
                     <div class="main-actions">
-                        <button id="splitButton" class="split-btn"><i class="fas fa-scissors"></i>Dividir Texto</button>
-                        <button id="clearButton" class="clear-btn"><i class="fas fa-trash-alt"></i> Apagar Tudo</button>
+                        <button type="button" id="splitButton" class="split-btn"><i class="fas fa-scissors"></i>Dividir Texto</button>
+                        <button type="button" id="clearButton" class="clear-btn"><i class="fas fa-trash-alt"></i> Apagar Tudo</button>
                     </div>
                 </div>
             </div>
             
-            <div id="message"></div>
+            <div id="message" aria-live="polite"></div>
         </div>
 
         <div id="output"></div>
     </main>
-
-    <footer>
-        <div class="container footer-wrapper">
-            <div class="footer-links">
-                <a href="https://www.youtube.com/@CronicasEstelaress" target="_blank" rel="noopener noreferrer" class="footer-link">
-                    <svg class="youtube-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 20"><rect width="28" height="20" rx="4" fill="#FF0000"/><path d="M11,14 L18,10 L11,6 V14 Z" fill="#FFFFFF"/></svg>
-                    <span>Aceda ao canal no YouTube</span>
-                </a>
-                <a href="https://page-doacao.vercel.app/" target="_blank" rel="noopener noreferrer" class="donation-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                    <span>Apoie este projeto</span>
-                </a>
-                <a href="mailto:cronicasestelares.oficial@gmail.com" target="_blank" rel="noopener noreferrer" class="email-link">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                    <span>cronicasestelares.oficial@gmail.com</span>
-                </a>
-            </div>
-            <p class="copyright-text">&copy; <span id="current-year"></span> Crônicas Estelares. Todos os sistemas operativos.</p>
-        </div>
-    </footer>
     
-    <a id="back-to-top-btn" class="floating-button back-to-top" title="Voltar ao topo">
+    <button type="button" id="back-to-top-btn" class="floating-button back-to-top" title="Voltar ao topo" aria-label="Voltar ao topo">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
-    </a>
+    </button>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -475,8 +313,44 @@
             const cancelClearBtn = document.getElementById('cancelClear');
             const confirmClearBtn = document.getElementById('confirmClear');
             const localStorageKey = 'divisorTextoSalvo';
+            let messageTimer = null;
+            let lastSentHeight = 0;
+            let portalObserver = null;
 
-            if (yearElement) yearElement.textContent = new Date().getFullYear();
+            function notifyPortalHeight() {
+                if (!document.body.classList.contains('in-portal')) return;
+                const h = document.body.scrollHeight;
+                if (h > 0 && h !== lastSentHeight) {
+                    lastSentHeight = h;
+                    window.parent.postMessage({ action: 'resizeIframe', height: h }, '*');
+                }
+            }
+
+            function enablePortalMode() {
+                if (!document.body.classList.contains('in-portal')) {
+                    document.documentElement.classList.add('in-portal');
+                    document.body.classList.add('in-portal');
+                }
+                if (!portalObserver) {
+                    portalObserver = new MutationObserver(notifyPortalHeight);
+                    portalObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
+                }
+                notifyPortalHeight();
+            }
+
+            if (window.self !== window.top) {
+                enablePortalMode();
+            }
+
+            window.addEventListener('message', (event) => {
+                if (!event.data || typeof event.data !== 'object') return;
+                if (event.data.action === 'setTheme') {
+                    document.body.classList.toggle('light-theme', event.data.theme === 'light');
+                }
+                if (event.data.isPortal === true) {
+                    enablePortalMode();
+                }
+            });
             
             const applyInitialTheme = () => {
                 const storedTheme = localStorage.getItem('theme');
@@ -493,9 +367,15 @@
             if (savedText) { inputTextElem.value = savedText; updateCounters(savedText); }
 
             function showMessage(msg, type = 'success') {
+                clearTimeout(messageTimer);
                 messageDiv.textContent = msg;
                 messageDiv.className = type;
-                setTimeout(() => { messageDiv.textContent = ''; }, 3000);
+                messageTimer = setTimeout(() => { messageDiv.textContent = ''; }, 3000);
+            }
+
+            function resetSplitButton() {
+                splitButton.classList.remove('splitted');
+                splitButton.innerHTML = '<i class="fas fa-scissors"></i>Dividir Texto';
             }
 
             function formatNarrationTime(charCount) {
@@ -517,7 +397,7 @@
             async function copyToClipboard(text, button, textareaToSelect) {
                 document.querySelectorAll('.copied').forEach(el => {
                     el.classList.remove('copied');
-                    el.innerHTML = el.id === 'copyMainButton' ? '<i class="fas fa-copy"></i> Copiar Guião' : '<i class="fas fa-copy"></i> Copiar';
+                    el.innerHTML = el.id === 'copyMainButton' ? '<i class="fas fa-copy"></i> Copiar Roteiro' : '<i class="fas fa-copy"></i> Copiar';
                 });
                 let success = false;
                 try {
@@ -550,6 +430,7 @@
                 const mode = document.querySelector('input[name="splitMode"]:checked').value;
                 outputDiv.innerHTML = '';
                 if (!text) return showMessage('Insira um texto.', 'error');
+                if (!Number.isFinite(limit) || limit < 1) return showMessage('Informe um limite válido (mínimo 1).', 'error');
                 if (mode === 'chars') splitByChars(text, limit); else splitByWords(text, limit);
                 if (outputDiv.children.length > 0) {
                     showMessage('Texto dividido!', 'success');
@@ -572,9 +453,10 @@
                         let bestBreak = -1;
                         if (lastEllipsis !== -1) bestBreak = lastEllipsis + 3;
                         if (lastPunctuation !== -1 && lastPunctuation > bestBreak) bestBreak = lastPunctuation + 1;
-                        if (bestBreak !== -1) endIndex = startIndex + bestBreak;
-                        else { const lastSpace = chunk.lastIndexOf(' '); if (lastSpace !== -1) endIndex = startIndex + lastSpace; }
+                        if (bestBreak > 0) endIndex = startIndex + bestBreak;
+                        else { const lastSpace = chunk.lastIndexOf(' '); if (lastSpace > 0) endIndex = startIndex + lastSpace; }
                     }
+                    if (endIndex <= startIndex) endIndex = Math.min(startIndex + charLimit, text.length);
                     const partText = text.substring(startIndex, endIndex).trim();
                     if (partText) createPartCard(partText, partNumber++);
                     startIndex = endIndex;
@@ -629,12 +511,12 @@
             });
             window.addEventListener("scroll", () => { backToTopButton.classList.toggle("show", window.scrollY > 300); });
             backToTopButton.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-            inputTextElem.addEventListener('input', (e) => { updateCounters(e.target.value); localStorage.setItem(localStorageKey, e.target.value); splitButton.innerHTML = '<i class="fas fa-scissors"></i>Dividir Texto'; });
+            inputTextElem.addEventListener('input', (e) => { updateCounters(e.target.value); localStorage.setItem(localStorageKey, e.target.value); resetSplitButton(); });
             modeRadios.forEach(radio => radio.addEventListener('change', updateMode));
             splitButton.addEventListener('click', splitText);
             clearButton.addEventListener('click', () => { if (!inputTextElem.value.trim() && !outputDiv.innerHTML) return showMessage('Nada para apagar.', 'error'); confirmModal.classList.add('active'); });
             cancelClearBtn.addEventListener('click', () => confirmModal.classList.remove('active'));
-            confirmClearBtn.addEventListener('click', () => { inputTextElem.value = ''; outputDiv.innerHTML = ''; localStorage.removeItem(localStorageKey); updateCounters(''); confirmModal.classList.remove('active'); showMessage('Tudo apagado!'); });
+            confirmClearBtn.addEventListener('click', () => { inputTextElem.value = ''; outputDiv.innerHTML = ''; localStorage.removeItem(localStorageKey); updateCounters(''); resetSplitButton(); confirmModal.classList.remove('active'); showMessage('Tudo apagado!'); });
             confirmModal.addEventListener('click', (e) => { if (e.target === confirmModal) confirmModal.classList.remove('active'); });
             copyMainButton.addEventListener('click', () => { if (!inputTextElem.value) return showMessage('Nada para copiar.', 'error'); copyToClipboard(inputTextElem.value, copyMainButton, inputTextElem); });
         });
