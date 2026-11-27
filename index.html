@@ -186,6 +186,7 @@
         #message.error { color: var(--color-secondary); }
 
         .part-card { margin-bottom: 1.25rem; opacity: 0; transform: translateY(14px); animation: fadeIn 0.35s ease-out forwards; width: 100%; }
+        .part-card.is-copied { border-color: rgba(22, 163, 74, 0.55); }
         @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
         .part-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 0.75rem; }
         .part-header h3 { color: var(--color-primary); font-size: 0.95rem; font-weight: 600; }
@@ -394,11 +395,7 @@
                 mainNarrationTime.textContent = formatNarrationTime(text.length);
             }
             
-            async function copyToClipboard(text, button, textareaToSelect) {
-                document.querySelectorAll('.copied').forEach(el => {
-                    el.classList.remove('copied');
-                    el.innerHTML = el.id === 'copyMainButton' ? '<i class="fas fa-copy"></i> Copiar Roteiro' : '<i class="fas fa-copy"></i> Copiar';
-                });
+            async function copyToClipboard(text, button, textareaToSelect, cardEl = null) {
                 let success = false;
                 try {
                     await navigator.clipboard.writeText(text);
@@ -414,6 +411,7 @@
                 if (success) {
                     button.innerHTML = '<i class="fas fa-check"></i> Copiado!';
                     button.classList.add('copied');
+                    if (cardEl) cardEl.classList.add('is-copied');
                     showMessage('Texto copiado!', 'success');
                     if (textareaToSelect) textareaToSelect.select();
                 }
@@ -423,17 +421,101 @@
                 const isChars = document.querySelector('input[name="splitMode"]:checked').value === 'chars';
                 limitInput.value = isChars ? 4900 : 800;
             }
+
+            // Lista abrangente de abreviações que não encerram frase
+            const ABBREVIATIONS = new Set([
+                // Títulos e pronomes de tratamento
+                'sr', 'sra', 'srta', 'srs', 'srtas', 'dr', 'dra', 'drs', 'dras',
+                'prof', 'profa', 'profs', 'profas', 'eng', 'enga', 'arq', 'adv',
+                'me', 'esp', 'msc', 'phd', 'mr', 'mrs', 'ms', 'st',
+                'gen', 'cel', 'maj', 'cap', 'ten', 'sgt', 'cb', 'sd', 'alm', 'brig',
+                'gov', 'pres', 'sen', 'dep', 'ver', 'min', 'sec', 'pe', 'fr', 'rev', 'dom',
+                'exmo', 'exma', 'ilmo', 'ilma', 'v.exa', 'v.sa', 'v.m',
+                // Escrita, referência e roteiro
+                'etc', 'ex', 'p.ex', 'obs', 'pag', 'pág', 'pags', 'págs', 'pp',
+                'vol', 'vols', 'ed', 'eds', 'fig', 'figs', 'tab', 'tabs',
+                'art', 'arts', 'inc', 'par', 'num', 'núm', 'no', 'nº',
+                'cf', 'op', 'cit', 'ibid', 'et', 'al', 'viz', 'att', 'ref', 'resp',
+                'u.s.s', 'u.s',
+                // Endereços, documentos e empresas
+                'av', 'trav', 'rod', 'est', 'pç', 'apto', 'ap', 'bl', 'cj', 'sl',
+                'tel', 'cep', 'cpf', 'cnpj', 'rg', 'ltda', 's.a', 'corp', 'dept', 'depto',
+                // Medidas e tempo
+                'aprox', 'máx', 'max', 'mín', 'min', 'seg', 'segs', 'hr', 'hrs',
+                'km', 'cm', 'mm', 'kg', 'mg', 'ml', 'vs',
+                // Meses e dias da semana
+                'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez',
+                'ter', 'qua', 'qui', 'sex', 'sáb', 'sab'
+            ]);
+
+            function isAbbreviationBeforeDot(text, dotIndex) {
+                if (dotIndex > 0 && /\d/.test(text[dotIndex - 1]) && /\d/.test(text[dotIndex + 1] || '')) {
+                    return true;
+                }
+                const before = text.slice(Math.max(0, dotIndex - 20), dotIndex);
+                const match = before.match(/([A-Za-z\u00C0-\u00FF]+(?:\.[A-Za-z\u00C0-\u00FF]+)*)$/);
+                if (!match) return false;
+                const token = match[1].toLowerCase();
+                if (token.length === 1) return true; // Iniciais de nomes (ex.: J. R. R.)
+                return ABBREVIATIONS.has(token);
+            }
+
+            function findBestBreak(text, startIndex, maxEndIndex) {
+                if (maxEndIndex >= text.length) return text.length;
+                const minPreferred = startIndex + Math.floor((maxEndIndex - startIndex) * 0.45);
+
+                // 1. Prioriza quebra de parágrafo (\n\n)
+                const paraBreak = text.lastIndexOf('\n\n', maxEndIndex);
+                if (paraBreak >= minPreferred) return paraBreak + 2;
+
+                // 2. Procura fim de frase válido (respeitando abreviações e reticências)
+                for (let i = maxEndIndex - 1; i >= minPreferred; i--) {
+                    const ch = text[i];
+                    if (ch !== '.' && ch !== '!' && ch !== '?') continue;
+
+                    // Se for o início/meio de reticências (...), pula até o último ponto
+                    if (ch === '.' && text[i + 1] === '.') continue;
+
+                    // Verifica pontuação seguida de aspas/parênteses opcionais + espaço/quebra
+                    let end = i + 1;
+                    while (end < maxEndIndex && /["'”’)\]]/.test(text[end])) end++;
+                    if (end > maxEndIndex || (end < text.length && !/\s/.test(text[end]))) continue;
+
+                    // Ignora se for abreviação conhecida (mas não se for reticências "...")
+                    const isEllipsis = ch === '.' && text[i - 1] === '.' && text[i - 2] === '.';
+                    if (ch === '.' && !isEllipsis && isAbbreviationBeforeDot(text, i)) continue;
+
+                    return end;
+                }
+
+                // 3. Quebra de linha simples (\n)
+                const lineBreak = text.lastIndexOf('\n', maxEndIndex);
+                if (lineBreak >= minPreferred) return lineBreak + 1;
+
+                // 4. Último espaço em branco
+                for (let i = maxEndIndex; i > startIndex; i--) {
+                    if (/\s/.test(text[i - 1])) return i;
+                }
+
+                return maxEndIndex;
+            }
+
+            function skipLeadingWhitespace(text, index) {
+                while (index < text.length && /\s/.test(text[index])) index++;
+                return index;
+            }
             
             function splitText() {
-                const text = inputTextElem.value.trim();
+                const text = inputTextElem.value.replace(/\r\n/g, '\n').trim();
                 const limit = parseInt(limitInput.value, 10);
                 const mode = document.querySelector('input[name="splitMode"]:checked').value;
                 outputDiv.innerHTML = '';
                 if (!text) return showMessage('Insira um texto.', 'error');
                 if (!Number.isFinite(limit) || limit < 1) return showMessage('Informe um limite válido (mínimo 1).', 'error');
                 if (mode === 'chars') splitByChars(text, limit); else splitByWords(text, limit);
-                if (outputDiv.children.length > 0) {
-                    showMessage('Texto dividido!', 'success');
+                const count = outputDiv.children.length;
+                if (count > 0) {
+                    showMessage(`Texto dividido em ${count} ${count === 1 ? 'parte' : 'partes'}!`, 'success');
                     splitButton.classList.add('splitted');
                     splitButton.innerHTML = '<i class="fas fa-check"></i> Texto Dividido';
                 }
@@ -442,21 +524,11 @@
             function splitByChars(text, charLimit) {
                 let startIndex = 0; let partNumber = 1;
                 while (startIndex < text.length) {
-                    let endIndex = startIndex + charLimit;
-                    if (endIndex >= text.length) { endIndex = text.length; } else {
-                        const chunk = text.substring(startIndex, endIndex);
-                        const lastEllipsis = Math.max(chunk.lastIndexOf('... '), chunk.lastIndexOf('...\n'));
-                        const lastPunctuation = Math.max(
-                            chunk.lastIndexOf('. '), chunk.lastIndexOf('! '), chunk.lastIndexOf('? '),
-                            chunk.lastIndexOf('.\n'), chunk.lastIndexOf('!\n'), chunk.lastIndexOf('?\n')
-                        );
-                        let bestBreak = -1;
-                        if (lastEllipsis !== -1) bestBreak = lastEllipsis + 3;
-                        if (lastPunctuation !== -1 && lastPunctuation > bestBreak) bestBreak = lastPunctuation + 1;
-                        if (bestBreak > 0) endIndex = startIndex + bestBreak;
-                        else { const lastSpace = chunk.lastIndexOf(' '); if (lastSpace > 0) endIndex = startIndex + lastSpace; }
-                    }
-                    if (endIndex <= startIndex) endIndex = Math.min(startIndex + charLimit, text.length);
+                    startIndex = skipLeadingWhitespace(text, startIndex);
+                    if (startIndex >= text.length) break;
+                    const maxEnd = Math.min(startIndex + charLimit, text.length);
+                    let endIndex = findBestBreak(text, startIndex, maxEnd);
+                    if (endIndex <= startIndex) endIndex = maxEnd;
                     const partText = text.substring(startIndex, endIndex).trim();
                     if (partText) createPartCard(partText, partNumber++);
                     startIndex = endIndex;
@@ -464,11 +536,32 @@
             }
             
             function splitByWords(text, wordLimit) {
-                const words = text.split(/\s+/).filter(Boolean);
+                // Mapeia posição exata de cada palavra para preservar parágrafos e pontuação
+                const wordMatches = Array.from(text.matchAll(/\S+/g));
+                let wordIdx = 0;
+                let startIndex = 0;
                 let partNumber = 1;
-                for (let i = 0; i < words.length; i += wordLimit) {
-                    const chunk = words.slice(i, i + wordLimit);
-                    createPartCard(chunk.join(' '), partNumber++);
+
+                while (wordIdx < wordMatches.length) {
+                    startIndex = skipLeadingWhitespace(text, startIndex);
+                    if (startIndex >= text.length) break;
+
+                    const targetWordIdx = Math.min(wordIdx + wordLimit - 1, wordMatches.length - 1);
+                    const lastAllowedMatch = wordMatches[targetWordIdx];
+                    const maxEnd = (targetWordIdx === wordMatches.length - 1)
+                        ? text.length
+                        : lastAllowedMatch.index + lastAllowedMatch[0].length;
+
+                    let endIndex = findBestBreak(text, startIndex, maxEnd);
+                    if (endIndex <= startIndex) endIndex = maxEnd;
+
+                    const partText = text.substring(startIndex, endIndex).trim();
+                    if (partText) createPartCard(partText, partNumber++);
+
+                    startIndex = endIndex;
+                    while (wordIdx < wordMatches.length && wordMatches[wordIdx].index < startIndex) {
+                        wordIdx++;
+                    }
                 }
             }
             
@@ -499,7 +592,7 @@
                 actionsDiv.className = 'part-actions';
                 const copyButton = document.createElement('button');
                 copyButton.innerHTML = '<i class="fas fa-copy"></i> Copiar';
-                copyButton.addEventListener('click', (e) => copyToClipboard(partTextarea.value, e.currentTarget, partTextarea));
+                copyButton.addEventListener('click', (e) => copyToClipboard(partTextarea.value, e.currentTarget, partTextarea, card));
                 actionsDiv.appendChild(copyButton);
                 card.appendChild(actionsDiv);
                 outputDiv.appendChild(card);
